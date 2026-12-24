@@ -522,10 +522,9 @@ class BytecodeVerifier:
                 if insn.immediates:
                     stack_depth += 1 + insn.immediates[0]
                     max_depth = max(max_depth, stack_depth)
-            elif insn.opcode == 0x4D:  # LEAVE (pops multiple)
-                if insn.immediates:
-                    stack_depth -= 1 + insn.immediates[0]
-                    min_depth = min(min_depth, stack_depth)
+            elif insn.opcode == 0x4D and insn.immediates:  # LEAVE (pops multiple)
+                stack_depth -= 1 + insn.immediates[0]
+                min_depth = min(min_depth, stack_depth)
 
         if max_depth > self.max_stack:
             self._add(report, 4, Severity.ERROR, 0, -1,
