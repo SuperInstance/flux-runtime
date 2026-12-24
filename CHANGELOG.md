@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.1]
+
+### Fixed
+
+- The package name in `pyproject.toml` is `flux-vm`, the name it is published under.
+- The PyPI page for 0.1.0 told readers to `pip install flux-runtime`, which is another project.
+- README examples that could not run (Quick Start, Python API, vocabulary) were replaced with ones that do.
+
 ### Fixed
 
 - **Open interpreter (`flux run-md`)** — four parser bugs reported by the DSH

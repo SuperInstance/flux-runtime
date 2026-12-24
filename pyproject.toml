@@ -9,8 +9,8 @@ requires = ["setuptools>=64.0", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "flux-runtime"
-version = "0.1.0"
+name = "flux-vm"  # the PyPI name; `flux-runtime` on PyPI is another project
+version = "0.1.1"
 description = "FLUX — Fluid Language Universal eXecution: A Self-Assembling, Self-Improving Runtime for Agent-First Code"
 readme = "README.md"
 license = "MIT"

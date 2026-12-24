@@ -25,10 +25,14 @@ flux hello
 That's it — three commands from zero to running bytecode:
 
 ```bash
-pip install flux-vm                              # Install
-flux compile examples/02_polyglot.md -o out.bin  # Compile markdown → bytecode
-flux run out.bin                                  # Execute in the 64-register VM
+pip install flux-vm                                      # Install
+echo 'int main() { return 3 + 4; }' > hello.c
+flux compile hello.c -o out.bin                          # Compile C → bytecode
+flux run out.bin                                         # Execute in the VM: R0=7
 ```
+
+Markdown sources compile too, but the programs in `examples/*.md` do not yet run: the VM stops with
+`GP register index out of range`.
 
 ---
 
@@ -44,7 +48,7 @@ Agents are the primary readers. They learn the symbols, scan for what matters, s
 
 ## Architecture
 
-FLUX is the **Python implementation** of the FLUX bytecode runtime — the most feature-complete implementation in the ecosystem, with 2,037 tests and zero external dependencies (Python 3.10+ stdlib only).
+FLUX is the **Python implementation** of the FLUX bytecode runtime — the most feature-complete implementation in the ecosystem, with 2,755 tests and zero external dependencies (Python 3.10+ stdlib only).
 
 ```
 ┌─────────────────────────────────────────────────────────┐
@@ -89,7 +93,7 @@ FLUX sits at **Tier 1** of the SuperInstance ecosystem — it's the deterministi
 flux hello                              Run the hello world demo
 flux compile <input> -o <output>        Compile source to FLUX bytecode
 flux run <bytecode> [--cycles N]        Execute bytecode in the VM
-flux test                               Run the full test suite (2037 tests)
+flux test                               Run the full test suite (2,755 tests)
 flux version                            Print version info
 flux demo                               Run the synthesis demo
 flux info                               Show system architecture info
@@ -101,24 +105,25 @@ flux disasm <bytecode>                  Disassemble bytecode to human-readable
 ### Python API
 
 ```python
-from flux import FluxVM, Assembler
+from flux.open_interp.assembler import assemble_text
+from flux.vm.interpreter import Interpreter
 
 # Assemble and run bytecode
-bc = Assembler.assemble("MOVI R0, 42\nHALT")
-vm = FluxVM(bc)
+bc = assemble_text("MOVI R0, 42\nHALT")
+vm = Interpreter(bc, isa="system_a")  # assemble_text emits the legacy opcode numbering
 vm.execute()
-print(vm.read_gp(0))  # 42
+print(vm.regs.read_gp(0))  # 42
 ```
 
 ### Natural Language Vocabulary
 
 ```python
-from flux.open_interp.vocabulary import Interpreter
+from flux.open_interpreter import OpenFluxInterpreter
 
-interp = Interpreter.with_builtins()
-interp.execute("factorial of 5")    # 120
-interp.execute("sum 1 to 100")      # 5050
-interp.execute("power of 2 to 10")  # 1024
+interp = OpenFluxInterpreter()
+interp.interpret("factorial of 5").result  # 120
+interp.interpret("sum 1 to 100").result    # 5050
+interp.interpret("compute 3 + 4").result   # 7
 ```
 
 ### Custom Vocabulary (`.fluxvocab`)
@@ -147,7 +152,7 @@ flux test
 pip install -e ".[dev]"
 pytest tests/ -v
 
-# 2,037 tests covering: VM, assembler, disassembler, vocabulary,
+# 2,755 tests covering: VM, assembler, disassembler, vocabulary,
 # A2A protocol, compiler, paper decomposer, tiles, synthesis
 ```
 
@@ -160,7 +165,7 @@ Contributions are welcome! See the [SuperInstance Contributing Guide](https://gi
 1. Fork the repo
 2. Create a feature branch
 3. Add tests for new functionality
-4. Ensure `flux test` passes (2,037 tests)
+4. Ensure `flux test` passes (2,755 tests)
 5. Submit a PR
 
 ---
@@ -187,7 +192,7 @@ This repo is part of the **SuperInstance** flagship ecosystem — agent-first co
 
 | Repo | Language | Description |
 |------|----------|-------------|
-| [flux-runtime](https://github.com/SuperInstance/flux-runtime) | Python | Full FLUX runtime: markdown→bytecode, 2037 tests, zero deps |
+| [flux-runtime](https://github.com/SuperInstance/flux-runtime) | Python | Full FLUX runtime: markdown→bytecode, 2,755 tests, zero deps |
 | [flux-core](https://github.com/SuperInstance/flux-core) | Rust | Register-based bytecode VM, deterministic agent computation |
 | [flux-js](https://github.com/SuperInstance/flux-js) | JavaScript | FLUX VM for Node.js and browsers, ~400ns/iter |
 | [flux-compiler](https://github.com/SuperInstance/flux-compiler) | Rust/Python | Formal-methods compiler for safety-critical codegen |
