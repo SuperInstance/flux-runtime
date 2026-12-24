@@ -4,7 +4,7 @@
 [![CI](https://github.com/SuperInstance/flux-runtime/actions/workflows/ci.yml/badge.svg)](https://github.com/SuperInstance/flux-runtime/actions/workflows/ci.yml)
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 [![Python](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/)
-[![Tests](https://img.shields.io/badge/tests-2037-brightgreen.svg)](#testing)
+[![Tests](https://img.shields.io/badge/tests-2755-brightgreen.svg)](#testing)
 [![Dependencies](https://img.shields.io/badge/dependencies-0-success.svg)](#architecture)
 
 > **A self-assembling, self-improving runtime that compiles markdown to bytecode.**
